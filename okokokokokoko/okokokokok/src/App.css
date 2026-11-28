@@ -5,6 +5,7 @@
 body {
 	margin: 0;
 	font-family: Arial, sans-serif;
+  background-color: antiquewhite;
 }
 
 nav {
@@ -43,9 +44,11 @@ section {
 	width: 100%;
 	max-width: 560px;
 	height: fit-content;
+  color: aliceblue;
+  font-weight: 20px;
 	padding: 24px;
 	border-radius: 10px;
-	background: white;
+	background: rgb(78, 71, 71);
 	box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
 }
 
@@ -56,4 +59,11 @@ section p:first-child {
 button {
 	padding: 10px 16px;
 	cursor: pointer;
+  border: none;
+  color: black;
+  /* font-weight: 300; */
+  background-color: aliceblue;
+  border: 2px solid black;
+  border-radius: 20px;
+
 }
