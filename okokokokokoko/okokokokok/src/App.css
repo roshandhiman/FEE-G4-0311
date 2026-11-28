@@ -144,8 +144,21 @@ nav {
   z-index: 5;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   height: 64px;
   padding: 0 24px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.nav-btn {
+  align-self: unset;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.6rem;
+  padding: 0.6rem 1rem;
 }
 
 h1 {
@@ -215,48 +228,17 @@ nav::after {
 /* ---------- LAYOUT ---------- */
 .layout {
   display: flex;
-  gap: 1.5rem;
+  align-items: center;
+  justify-content: center;
   padding: 1.5rem;
   min-height: calc(100dvh - 64px);
 }
 
-aside {
-  width: 220px;
-  height: fit-content;
-  padding: 1.5rem;
-  animation: spawn 0.6s steps(6) both;
-}
-
-aside ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-aside li {
-  cursor: pointer;
-  padding: 0.4rem 0.7rem;
-  border: 4px solid transparent;
-  transition: transform 0.1s steps(2);
-}
-
-aside li:hover {
-  transform: translateX(10px);
-  color: var(--accent-hi);
-  background: var(--accent-dk);
-  border-color: #000;
-}
-
-aside li::before {
-  content: "> ";
-  color: var(--accent-hi);
-}
-
 main {
-  flex: 1;
   display: flex;
   justify-content: center;
+  align-items: flex-start;
+  width: 100%;
 }
 
 /* ---------- CARD ---------- */
@@ -275,7 +257,7 @@ section {
 
 /* fake window title bar */
 section::before {
-  content: "■ DUNGEON.EXE";
+  content: "■ LOGIN.EXE";
   font-family: "Press Start 2P", monospace;
   font-size: 0.6rem;
   color: var(--accent-hi);
@@ -367,9 +349,49 @@ button:active {
 /* ---------- MOBILE + REDUCED MOTION ---------- */
 @media (max-width: 700px) {
   .layout { flex-direction: column; }
-  aside { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
+}
+
+/* ---------- FORM ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+label {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.55rem;
+  color: var(--accent-hi);
+  letter-spacing: 0.08em;
+}
+
+input {
+  font-family: "VT323", monospace;
+  font-size: 1.3rem;
+  color: var(--bone);
+  background: rgba(0, 0, 0, 0.7);
+  border: 4px solid var(--stone-hi);
+  box-shadow: inset 2px 2px 0 #000, 0 0 10px var(--glow-soft);
+  padding: 0.5rem 0.75rem;
+  outline: none;
+  caret-color: var(--accent-hi);
+  width: 100%;
+}
+
+input::placeholder {
+  color: rgba(217, 210, 195, 0.35);
+}
+
+input:focus {
+  border-color: var(--accent-hi);
+  box-shadow: inset 2px 2px 0 #000, 0 0 18px var(--glow);
+}
+
+form button {
+  margin-top: 0.5rem;
+  align-self: flex-start;
 }
