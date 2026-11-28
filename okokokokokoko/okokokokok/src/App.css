@@ -17,7 +17,6 @@
   --hover:     #ff2a2a;
   --stone-hi:  #3a3a3a;
   --bone:      #d9d2c3;
-  --cursor-hue: 0;
 }
 
 ::selection { background: var(--accent); color: #fff; }
@@ -63,25 +62,6 @@ body {
   100% { transform: scale(1); }
 }
 
-/* ── CURSOR RGB GLOW ── */
-.cursor-glow {
-  position: fixed;
-  left: var(--mx, -300px);
-  top: var(--my, -300px);
-  width: 120px;
-  height: 120px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 999;
-  mix-blend-mode: screen;
-  background: radial-gradient(circle,
-    hsla(var(--cursor-hue), 100%, 65%, 0.65) 0%,
-    hsla(var(--cursor-hue), 100%, 50%, 0.2) 50%,
-    transparent 70%
-  );
-}
-
 /* ── SCANLINES + VIGNETTE ── */
 .bg-shade {
   position: fixed;
@@ -89,15 +69,15 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle 300px at var(--mx,50%) var(--my,50%),
-      rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.92) 100%),
-    repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0 2px, transparent 2px 4px);
+    radial-gradient(circle 280px at var(--mx, 50%) var(--my, 50%),
+      rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.95) 100%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 4px);
   animation: beat-shade 0.6s ease-in-out infinite;
 }
 
 @keyframes beat-shade {
   0%   { opacity: 1; }
-  15%  { opacity: 0.5; }
+  15%  { opacity: 0.55; }
   30%  { opacity: 1; }
   45%  { opacity: 0.75; }
   60%  { opacity: 1; }
@@ -267,18 +247,8 @@ nav::after {
   100% { background:hsl(360,100%,38%); box-shadow:inset 4px 4px 0 rgba(255,255,255,.3),inset -4px -4px 0 rgba(0,0,0,.5),0 0 16px hsl(360,100%,50%); }
 }
 
-/* ══════════════════════════════════════
-   HOVER RGB CURSOR EFFECT
-   --cursor-hue updates on every mousemove
-══════════════════════════════════════ */
 button:not(.preset-btn):not(.bg-swatch):hover {
   background: var(--hover);
-  border-color: hsl(var(--cursor-hue), 100%, 60%) !important;
-  box-shadow:
-    inset 4px 4px 0 rgba(255,255,255,.25),
-    inset -4px -4px 0 rgba(0,0,0,.5),
-    0 0 24px hsla(var(--cursor-hue), 100%, 60%, 0.9) !important;
-  color: hsl(var(--cursor-hue), 100%, 90%);
 }
 
 /* ══════════════════════════════════════
@@ -406,10 +376,9 @@ input {
 
 input::placeholder { color: rgba(217,210,195,0.3); }
 
-/* input focus gets cursor-hue color */
 input:focus {
-  border-color: hsl(var(--cursor-hue), 100%, 60%);
-  box-shadow: inset 2px 2px 0 #000, 0 0 20px hsla(var(--cursor-hue), 100%, 60%, 0.75);
+  border-color: var(--accent-hi);
+  box-shadow: inset 2px 2px 0 #000, 0 0 18px var(--glow);
 }
 
 form button { margin-top: 0.5rem; align-self: flex-start; }

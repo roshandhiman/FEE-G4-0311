@@ -49,17 +49,14 @@ export default function App() {
   const accentHueRef  = useRef(0)
   const bgAutoRef     = useRef(null)
   const bgHueRef      = useRef(0)
-  const cursorHueRef  = useRef(0)
   const panelRef      = useRef(null)
 
-  /* mousemove — parallax + cursor RGB hue */
+  /* Center the background spotlight on the mouse. */
   useEffect(() => {
     const move = (e) => {
       const s = document.documentElement.style
       s.setProperty('--mx', e.clientX + 'px')
       s.setProperty('--my', e.clientY + 'px')
-      cursorHueRef.current = (cursorHueRef.current + 3) % 360
-      s.setProperty('--cursor-hue', cursorHueRef.current)
     }
     window.addEventListener('mousemove', move)
     return () => window.removeEventListener('mousemove', move)
@@ -118,9 +115,6 @@ export default function App() {
       <video className="bg-video" src="/bg.mp4" autoPlay loop muted playsInline
         style={{ filter: bgFilter }} />
       <div className="bg-shade" />
-
-      {/* RGB cursor glow — follows --mx / --my, color from --cursor-hue */}
-      <div className="cursor-glow" />
 
       <nav>
         <h1 data-text="♛ ROSHAN">♛ ROSHAN</h1>
