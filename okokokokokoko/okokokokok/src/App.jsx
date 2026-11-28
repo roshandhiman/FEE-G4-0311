@@ -3,6 +3,7 @@ import './App.css'
 
 function App() {
   const [loggedIn, setLoggedIn] = useState(false)
+  const [darkMode, setDarkMode] = useState(false)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
 
@@ -28,12 +29,15 @@ function App() {
   }
 
   return (
-    <div className="app">
+    <div className={darkMode ? 'app dark' : 'app'}>
       <video className="bg-video" src="/bg.mp4" autoPlay loop muted playsInline />
       <div className="bg-shade" />
       <nav>
         <h1 data-text="♛ ROSHAN">♛ ROSHAN</h1>
         <div className="nav-right">
+          <button className="nav-btn dark-btn" onClick={() => setDarkMode(!darkMode)}>
+            {darkMode ? '☀ RED' : '🌙 GREEN'}
+          </button>
           {loggedIn ? (
             <button className="nav-btn" onClick={handleLogout}>LOGOUT</button>
           ) : (
