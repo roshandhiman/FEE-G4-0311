@@ -1,69 +1,163 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap");
+
 * {
-	box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+.app {
+  --accent: #b30000;
+  --accent-hi: #ff2a2a;
+  --accent-dk: #3a0000;
+  --glow: rgba(255, 0, 0, 0.65);
+  --glow-soft: rgba(179, 0, 0, 0.3);
+  --hover: #ff2a2a;
+  --stone-hi: #3a3a3a;
+  --bone: #d9d2c3;
+}
+
+.app.dark {
+  --accent: #3a3a3a;
+  --accent-hi: #d9d2c3;
+  --accent-dk: #0a0a0a;
+  --glow: rgba(217, 210, 195, 0.4);
+  --glow-soft: rgba(217, 210, 195, 0.15);
+  --hover: #555;
 }
 
 body {
-	margin: 0;
-	font-family: Arial, sans-serif;
-  background-color: antiquewhite;
+  min-height: 100dvh;
+  font-family: "VT323", monospace;
+  font-size: 1.4rem;
+  color: var(--bone);
+  background: #000;
+  image-rendering: pixelated;
+}
+
+#root {
+  min-height: 100dvh;
+  position: relative;
+  z-index: 1;
+}
+
+/* background video + dark scanline shade */
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.bg-shade {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.9) 100%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 4px);
+}
+
+
+nav,
+aside,
+section {
+  background: rgba(10, 10, 10, 0.8);
+  border: 4px solid #000;
+  box-shadow:
+    inset 4px 4px 0 var(--stone-hi),
+    inset -4px -4px 0 #000,
+    0 0 30px var(--glow-soft);
+  backdrop-filter: blur(3px);
+  color:white;
+}
+
+h1 {
+  font-family: "Press Start 2P", monospace;
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--accent-hi);
+  text-shadow: 4px 4px 0 #000, 0 0 18px var(--glow);
+  animation: flicker 4s infinite;
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 62%, 66%, 100% { opacity: 1; }
+  20% { opacity: 0.35; }
+  64% { opacity: 0.5; }
+  68% { opacity: 0.8; }
 }
 
 nav {
-	display: flex;
-	align-items: center;
-	height: 64px;
-	padding: 0 24px;
-	background: #222;
-	color: white;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 24px;
 }
 
-nav h1 {
-	margin: 0;
-}
-
-nav + div {
-	display: flex;
-	align-items: stretch;
-	min-height: calc(100vh - 64px);
+.layout {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  min-height: calc(100dvh - 64px);
 }
 
 aside {
-	width: 220px;
-	padding: 24px;
-	background: #f1f1f1;
+  width: 220px;
+  height: fit-content;
+  padding: 1.5rem;
+  text-shadow: 2px 2px 0 #000;
 }
 
 main {
-	display: flex;
-	justify-content: center;
-	flex: 1;
-	padding: 40px 24px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
 }
 
 section {
-	width: 100%;
-	max-width: 560px;
-	height: fit-content;
-  color: aliceblue;
-  font-weight: 20px;
-	padding: 24px;
-	border-radius: 10px;
-	background: rgb(78, 71, 71);
-	box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+  width: 100%;
+  max-width: 560px;
+  height: fit-content;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-shadow: 2px 2px 0 #000;
 }
 
-section p:first-child {
-	margin-top: 0;
+hr {
+  border: 0;
+  border-top: 4px solid var(--stone-hi);
 }
 
 button {
-	padding: 10px 16px;
-	cursor: pointer;
-  border: none;
-  color: black;
-  /* font-weight: 300; */
-  background-color: aliceblue;
-  border: 2px solid black;
-  border-radius: 20px;
+  align-self: flex-start;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--bone);
+  background: var(--accent);
+  border: 4px solid #000;
+  box-shadow:
+    inset 4px 4px 0 rgba(255, 255, 255, 0.3),
+    inset -4px -4px 0 rgba(0, 0, 0, 0.55);
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  text-shadow: 2px 2px 0 #000;
+}
 
+button:hover {
+  background: var(--hover);
+}
+
+button:active {
+  box-shadow:
+    inset 4px 4px 0 rgba(0, 0, 0, 0.55),
+    inset -4px -4px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(2px);
 }
