@@ -1,8 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 function App() {
   const [darkMode, setDarkMode] = useState(false)
+
+
+  useEffect(() => {
+    const move = (e) => {
+      const root = document.documentElement.style
+      root.setProperty('--mx', e.clientX + 'px')
+      root.setProperty('--my', e.clientY + 'px')
+    }
+    window.addEventListener('mousemove', move)
+    return () => window.removeEventListener('mousemove', move)
+  }, [])
 
   return (
     <div className={darkMode ? 'app dark' : 'app'}>
@@ -10,20 +21,24 @@ function App() {
       <div className="bg-shade" />
 
       <nav>
-        <h1>♛</h1>
+        <h1 data-text="♛ ROSHAN">♛ ROSHAN</h1>
       </nav>
 
       <div className="layout">
-        <aside>Sidebar</aside>
+        <aside>
+          <ul>
+            {MENU.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </aside>
+
         <main>
           <section>
             <p>Roshannnnnnnnnn</p>
             <hr />
             <p>This is a reusable card component with dark mode.</p>
-            <button
-              className={darkMode ? 'dark' : ''}
-              onClick={() => setDarkMode(!darkMode)}
-            >
+            <button onClick={() => setDarkMode(!darkMode)}>
               Dark Mode: {darkMode ? 'ON' : 'OFF'}
             </button>
           </section>
