@@ -431,3 +431,157 @@ form button {
   margin-top: 0.5rem;
   align-self: flex-start;
 }
+
+
+/* ========== THEME PANEL ========== */
+.theme-wrap {
+  position: relative;
+}
+
+/* AUTO RGB — button itself cycles colors */
+.nav-btn.auto-active {
+  animation: btn-rgb 1.5s linear infinite;
+}
+@keyframes btn-rgb {
+  0%   { background: hsl(0,  100%,35%); box-shadow: inset 4px 4px 0 rgba(255,255,255,.3), inset -4px -4px 0 rgba(0,0,0,.55), 0 0 14px hsl(0,100%,50%); }
+  16%  { background: hsl(60, 100%,35%); box-shadow: inset 4px 4px 0 rgba(255,255,255,.3), inset -4px -4px 0 rgba(0,0,0,.55), 0 0 14px hsl(60,100%,50%); }
+  33%  { background: hsl(120,100%,30%); box-shadow: inset 4px 4px 0 rgba(255,255,255,.3), inset -4px -4px 0 rgba(0,0,0,.55), 0 0 14px hsl(120,100%,50%); }
+  50%  { background: hsl(180,100%,30%); box-shadow: inset 4px 4px 0 rgba(255,255,255,.3), inset -4px -4px 0 rgba(0,0,0,.55), 0 0 14px hsl(180,100%,50%); }
+  66%  { background: hsl(240,100%,40%); box-shadow: inset 4px 4px 0 rgba(255,255,255,.3), inset -4px -4px 0 rgba(0,0,0,.55), 0 0 14px hsl(240,100%,50%); }
+  83%  { background: hsl(300,100%,35%); box-shadow: inset 4px 4px 0 rgba(255,255,255,.3), inset -4px -4px 0 rgba(0,0,0,.55), 0 0 14px hsl(300,100%,50%); }
+  100% { background: hsl(360,100%,35%); box-shadow: inset 4px 4px 0 rgba(255,255,255,.3), inset -4px -4px 0 rgba(0,0,0,.55), 0 0 14px hsl(360,100%,50%); }
+}
+
+.theme-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 260px;
+  background: rgba(8, 8, 8, 0.96);
+  border: 4px solid #000;
+  box-shadow:
+    inset 4px 4px 0 var(--stone-hi),
+    inset -4px -4px 0 #000,
+    0 0 30px var(--glow-soft);
+  backdrop-filter: blur(6px);
+  padding: 1rem;
+  z-index: 100;
+  animation: spawn 0.2s steps(4) both;
+}
+
+.panel-label {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.5rem;
+  color: var(--accent-hi);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.6rem;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* ── PRESETS ── */
+.theme-presets {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.preset-btn {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.45rem;
+  color: var(--bone);
+  background: rgba(20,20,20,0.9);
+  border: 3px solid var(--c, #555);
+  box-shadow: 0 0 8px var(--c, #555);
+  padding: 0.5rem 0.6rem;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 #000;
+  transition: transform 0.08s steps(2);
+  align-self: unset;
+}
+
+.preset-btn::before { display: none; }
+
+.preset-btn:hover,
+.preset-btn.active {
+  background: var(--c, #555);
+  color: #000;
+  transform: scale(1.06);
+  text-shadow: none;
+}
+
+/* rainbow auto button */
+.auto-btn {
+  --c: #fff;
+  background: linear-gradient(90deg,
+    hsl(0,100%,40%), hsl(60,100%,40%), hsl(120,100%,35%),
+    hsl(180,100%,35%), hsl(240,100%,45%), hsl(300,100%,40%), hsl(360,100%,40%)
+  );
+  border-color: #fff;
+  box-shadow: 0 0 12px rgba(255,255,255,0.4);
+  color: #000;
+  text-shadow: none;
+  background-size: 200%;
+  animation: strip-roll 2s linear infinite;
+}
+
+.auto-btn.active {
+  color: #000;
+  animation: strip-roll 0.8s linear infinite;
+  box-shadow: 0 0 20px rgba(255,255,255,0.7);
+}
+
+@keyframes strip-roll {
+  0%   { background-position: 0% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── HUE STRIP ── */
+.hue-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hue-strip {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 18px;
+  cursor: pointer;
+  border: 3px solid #000;
+  box-shadow: inset 1px 1px 0 #000;
+  background: linear-gradient(to right,
+    hsl(0,100%,50%),   hsl(30,100%,50%),  hsl(60,100%,50%),
+    hsl(90,100%,50%),  hsl(120,100%,50%), hsl(150,100%,50%),
+    hsl(180,100%,50%), hsl(210,100%,50%), hsl(240,100%,50%),
+    hsl(270,100%,50%), hsl(300,100%,50%), hsl(330,100%,50%),
+    hsl(360,100%,50%)
+  );
+  outline: none;
+}
+
+.hue-strip::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 24px;
+  background: #fff;
+  border: 3px solid #000;
+  box-shadow: 0 0 6px rgba(0,0,0,0.8);
+  cursor: grab;
+}
+
+.hue-strip::-moz-range-thumb {
+  width: 14px;
+  height: 24px;
+  background: #fff;
+  border: 3px solid #000;
+  cursor: grab;
+}
+
+.hue-swatch {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #000;
+  box-shadow: 0 0 8px currentColor;
+  flex-shrink: 0;
+}
