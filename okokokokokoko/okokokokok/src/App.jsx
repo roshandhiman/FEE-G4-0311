@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './App.css'
 
 function App() {
   const [darkMode, setDarkMode] = useState(false)
@@ -6,7 +7,7 @@ function App() {
   return (
     <div>
       <nav>
-        <h1>♛ Crown</h1>
+        <h1>♛</h1>
       </nav>
       <div>
         <aside>Sidebar</aside>
