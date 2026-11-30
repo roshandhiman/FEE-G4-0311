@@ -44,11 +44,10 @@ export default function App() {
   const [themeMode, setThemeMode] = useState('red')   // 'red'|'custom'|'auto'
   const [customHue, setCustomHue] = useState(180)
   const [bgMode,    setBgMode]    = useState('red')
-  const [bgFilter,  setBgFilter]  = useState(BG_LIST[0].filter)
+  const [autoBgFilter, setAutoBgFilter] = useState(BG_LIST[0].filter)
+  const bgFilter = bgMode === 'auto' ? autoBgFilter : BG_LIST.find(b => b.key === bgMode).filter
 
-  const accentAutoRef = useRef(null)
   const accentHueRef  = useRef(0)
-  const bgAutoRef     = useRef(null)
   const bgHueRef      = useRef(0)
   const panelRef      = useRef(null)
 
@@ -74,37 +73,27 @@ export default function App() {
 
   /* accent auto cycling */
   useEffect(() => {
-    clearInterval(accentAutoRef.current)
     if (themeMode === 'auto') {
-      accentAutoRef.current = setInterval(() => {
+      const timer = setInterval(() => {
         accentHueRef.current = (accentHueRef.current + 1) % 360
         applyVars(hueToVars(accentHueRef.current))
       }, 25)
+      return () => clearInterval(timer)
     } else if (themeMode === 'red') {
       resetVars()
-    } else if (themeMode === 'custom') {
+    } else {
       applyVars(hueToVars(customHue))
     }
-    return () => clearInterval(accentAutoRef.current)
-  }, [themeMode])
-
-  useEffect(() => {
-    if (themeMode === 'custom') applyVars(hueToVars(customHue))
-  }, [customHue])
+  }, [themeMode, customHue])
 
   /* bg auto cycling */
   useEffect(() => {
-    clearInterval(bgAutoRef.current)
-    if (bgMode === 'auto') {
-      bgAutoRef.current = setInterval(() => {
-        bgHueRef.current = (bgHueRef.current + 1) % 360
-        setBgFilter(`grayscale(1) sepia(1) hue-rotate(${bgHueRef.current}deg) saturate(2.8) contrast(1.2)`)
-      }, 30)
-    } else {
-      const p = BG_LIST.find(b => b.key === bgMode)
-      if (p?.filter) setBgFilter(p.filter)
-    }
-    return () => clearInterval(bgAutoRef.current)
+    if (bgMode !== 'auto') return
+    const timer = setInterval(() => {
+      bgHueRef.current = (bgHueRef.current + 1) % 360
+      setAutoBgFilter(`grayscale(1) sepia(1) hue-rotate(${bgHueRef.current}deg) saturate(2.8) contrast(1.2)`)
+    }, 30)
+    return () => clearInterval(timer)
   }, [bgMode])
 
   const handleLogin  = (e) => { e.preventDefault(); if (username.trim() && password.trim()) setLoggedIn(true) }
@@ -116,6 +105,13 @@ export default function App() {
       <video className="bg-video" src="/bg.mp4" autoPlay loop muted playsInline
         style={{ filter: bgFilter }} />
       <div className="bg-shade" />
+      <div className="horror-scene" aria-hidden="true">
+        <span className="bat"><i /></span>
+        <span className="bat"><i /></span>
+        <span className="bat"><i /></span>
+        <span className="bat"><i /></span>
+        <span className="bat"><i /></span>
+      </div>
 
       <nav>
         <h1 data-text="♛ ROSHAN">♛ ROSHAN</h1>
@@ -175,25 +171,29 @@ export default function App() {
         </div>
       </nav>
 
-      <div className="layout">
+      <div className={`layout${loggedIn ? ' dashboard-layout' : ''}`}>
         <main>
           {loggedIn ? (
-            <section>
-              <p>Welcome, {username}!</p>
-              <hr />
-              <p>You are now logged in.</p>
-              <hr />
-              <StudentDirectory />
-            </section>
+            <StudentDirectory username={username} />
           ) : (
-            <section>
+            <section className="login-card" aria-labelledby="login-heading">
+              <div className="pixel-pumpkin" aria-hidden="true">
+                <span className="pumpkin-stem" />
+                <span className="pumpkin-body" />
+                <span className="pumpkin-face">
+                  <span className="pumpkin-eye" />
+                  <span className="pumpkin-eye" />
+                  <span className="pumpkin-mouth" />
+                </span>
+              </div>
+              <h2 className="card-title" id="login-heading">■ Login.exe</h2>
               <form onSubmit={handleLogin}>
-                <label>USERNAME</label>
-                <input type="text" value={username}
+                <label htmlFor="login-username">USERNAME</label>
+                <input id="login-username" type="text" value={username}
                   onChange={e => setUsername(e.target.value)}
                   placeholder="enter username" autoComplete="off" />
-                <label>PASSWORD</label>
-                <input type="password" value={password}
+                <label htmlFor="login-password">PASSWORD</label>
+                <input id="login-password" type="password" value={password}
                   onChange={e => setPassword(e.target.value)}
                   placeholder="enter password" />
                 <button type="submit">LOGIN</button>
