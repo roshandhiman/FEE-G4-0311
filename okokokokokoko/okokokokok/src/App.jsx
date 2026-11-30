@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import StudentDirectory from './StudentDirectory.jsx'
 import './App.css'
 
 /* ── accent CSS var helpers ── */
@@ -181,6 +182,8 @@ export default function App() {
               <p>Welcome, {username}!</p>
               <hr />
               <p>You are now logged in.</p>
+              <hr />
+              <StudentDirectory />
             </section>
           ) : (
             <section>

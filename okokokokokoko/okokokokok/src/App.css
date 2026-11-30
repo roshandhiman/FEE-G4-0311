@@ -291,7 +291,7 @@ section::before {
   border-bottom: 4px solid var(--stone-hi);
 }
 
-section p:last-of-type::after {
+section > p:last-of-type::after {
   content: "█";
   margin-left: 0.4rem;
   color: var(--accent-hi);
@@ -360,7 +360,7 @@ label {
   letter-spacing: 0.08em;
 }
 
-input {
+input, .student-controls select {
   font-family: "VT323", monospace;
   font-size: 1.3rem;
   color: var(--bone);
@@ -376,12 +376,69 @@ input {
 
 input::placeholder { color: rgba(217,210,195,0.3); }
 
-input:focus {
+input:focus, .student-controls select:focus {
   border-color: var(--accent-hi);
   box-shadow: inset 2px 2px 0 #000, 0 0 18px var(--glow);
 }
 
 form button { margin-top: 0.5rem; align-self: flex-start; }
+
+.student-directory, .student-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.student-directory h2 {
+  font: 0.6rem "Press Start 2P", monospace;
+  color: var(--accent-hi);
+  text-transform: uppercase;
+}
+
+.student-directory > button { justify-self: start; }
+
+.student-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 9rem);
+  gap: 0.75rem;
+}
+
+.student-controls > div {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.student-controls select {
+  min-width: 0;
+  color-scheme: dark;
+}
+
+.student-list { list-style: none; }
+
+.student-card {
+  padding: 0.75rem;
+  background: rgba(10,10,10,0.82);
+  border: 4px solid #000;
+  box-shadow: inset 4px 4px 0 var(--stone-hi), inset -4px -4px 0 #000, 0 0 10px var(--glow-soft);
+  overflow-wrap: anywhere;
+}
+
+.student-card h3 {
+  color: var(--accent-hi);
+  margin-bottom: 0.35rem;
+}
+
+.student-card dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.2rem 0.75rem;
+}
+
+.student-card dt, .student-directory [role="alert"] { color: var(--accent-hi); }
+
+@media (max-width: 440px) {
+  .student-controls { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ══════════════════════════════════════
    THEME PANEL
