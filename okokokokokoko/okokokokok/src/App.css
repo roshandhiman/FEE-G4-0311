@@ -85,6 +85,59 @@ body {
   100% { opacity: 1; }
 }
 
+/* ── HALLOWEEN BACKDROP ── */
+.horror-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 4% 30%, #6b020451, transparent 27%),
+    radial-gradient(ellipse at 99% 74%, #70030766, transparent 28%),
+    radial-gradient(ellipse at 26% 104%, #390002bc, transparent 45%),
+    radial-gradient(ellipse at 80% -20%, #6403096e, transparent 48%);
+}
+
+.bat {
+  position: absolute;
+  top: var(--flight-height, 18%);
+  left: -90px;
+  width: 70px;
+  height: 35px;
+  filter: drop-shadow(0 2px 0 #190103) drop-shadow(0 0 7px #ed0c21a0);
+  animation: bat-flight var(--flight-time, 14s) var(--flight-delay, -2s) linear infinite;
+}
+
+.bat:nth-child(2) { --flight-height: 32%; --flight-time: 18s; --flight-delay: -12s; --bat-size: .66; }
+.bat:nth-child(3) { --flight-height: 74%; --flight-time: 17s; --flight-delay: -8s; --bat-size: 1.12; }
+.bat:nth-child(4) { --flight-height: 87%; --flight-time: 20s; --flight-delay: -15s; --bat-size: .72; }
+.bat:nth-child(5) { --flight-height: 12%; --flight-time: 16s; --flight-delay: -11s; --bat-size: .55; }
+
+.bat i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#4b1019, #0c0206 74%);
+  clip-path: polygon(0 12%, 11% 12%, 11% 22%, 21% 22%, 21% 34%, 34% 34%, 34% 44%,
+    43% 44%, 43% 13%, 48% 13%, 48% 28%, 52% 28%, 52% 13%, 57% 13%, 57% 44%,
+    66% 44%, 66% 34%, 79% 34%, 79% 22%, 89% 22%, 89% 12%, 100% 12%, 100% 31%,
+    94% 31%, 94% 65%, 86% 65%, 86% 82%, 77% 82%, 77% 69%, 65% 69%, 65% 78%,
+    57% 78%, 57% 88%, 53% 88%, 53% 100%, 47% 100%, 47% 88%, 43% 88%, 43% 78%,
+    35% 78%, 35% 69%, 23% 69%, 23% 82%, 14% 82%, 14% 65%, 6% 65%, 6% 31%, 0 31%);
+  animation: bat-flap .48s steps(2) infinite alternate;
+}
+
+@keyframes bat-flight {
+  0% { transform: translate(0, 20px) rotate(-14deg) scale(var(--bat-size, 1)); }
+  25% { transform: translate(28vw, -34px) rotate(8deg) scale(var(--bat-size, 1)); }
+  50% { transform: translate(57vw, 12px) rotate(-10deg) scale(var(--bat-size, 1)); }
+  75% { transform: translate(86vw, -25px) rotate(6deg) scale(var(--bat-size, 1)); }
+  100% { transform: translate(calc(100vw + 185px), 6px) rotate(-12deg) scale(var(--bat-size, 1)); }
+}
+
+@keyframes bat-flap { to { transform: scaleY(.38); } }
+
 /* ── FILM GRAIN ── */
 body::before {
   content: "";
@@ -181,27 +234,41 @@ h1::after  { color: #f0f; animation-delay: 0.15s; }
   68% { opacity: 0.8; }
 }
 
-/* blood drips */
-nav::after {
+/* Wet, uneven drips along the navbar and cards. */
+:is(nav, section, .student-card)::after {
   content: "";
   position: absolute;
-  left: 4px; right: 4px; top: 100%;
-  height: 56px;
+  inset: 0 0 auto;
+  height: 1.2rem;
   pointer-events: none;
   transform-origin: top;
   background:
-    linear-gradient(var(--accent),var(--accent)) 8%  0/8px 40px no-repeat,
-    linear-gradient(var(--accent),var(--accent)) 23% 0/8px 18px no-repeat,
-    linear-gradient(var(--accent),var(--accent)) 41% 0/8px 52px no-repeat,
-    linear-gradient(var(--accent),var(--accent)) 58% 0/8px 26px no-repeat,
-    linear-gradient(var(--accent),var(--accent)) 77% 0/8px 44px no-repeat,
-    linear-gradient(var(--accent),var(--accent)) 92% 0/8px 20px no-repeat;
-  animation: drip 6s steps(10) infinite;
+    radial-gradient(ellipse 2px 46% at 8% 41%, #ffaba470, transparent 90%),
+    radial-gradient(ellipse 3px 39% at 41% 60%, #ff685f75, transparent 88%),
+    radial-gradient(ellipse 2px 36% at 77% 36%, #ff918870, transparent 90%),
+    linear-gradient(173deg, #87050c, #420004 27%, #a60b14 66%, #420003);
+  clip-path: polygon(0 0, 100% 0, 100% 11%, 98% 9%, 96% 19%, 94% 13%, 93% 22%,
+    92.9% 47%, 92.3% 56%, 91.7% 50%, 91.5% 27%, 90.5% 17%, 86% 13%, 81% 18%,
+    78.5% 10%, 77.9% 26%, 78% 53%, 78.3% 68%, 77.9% 77%, 77.2% 81%,
+    76.5% 75%, 76.1% 66%, 76.4% 40%, 76.1% 22%, 75% 14%, 71% 20%, 67% 9%,
+    63.5% 14%, 60% 9%, 58.9% 20%, 59% 37%, 58.6% 52%, 57.8% 53%, 57.4% 46%,
+    57.6% 24%, 56% 13%, 52% 20%, 49% 13%, 45% 18%, 42.3% 12%, 41.9% 27%,
+    41.8% 63%, 42.1% 83%, 41.8% 94%, 41.1% 100%, 40.4% 98%, 39.9% 88%, 40.2% 73%,
+    40.4% 35%, 39.8% 20%, 37% 16%, 32% 22%, 27% 12%, 24.2% 16%, 23.9% 28%,
+    24.1% 48%, 23.4% 59%, 22.7% 54%, 22.5% 31%, 22% 17%, 19% 13%, 15% 20%,
+    11% 10%, 9% 22%, 8.7% 43%, 8.8% 67%, 8.3% 76%, 7.6% 72%, 7.2% 62%,
+    7.6% 36%, 7.4% 21%, 5.2% 13%, 2% 18%, 0 12%);
+}
+
+nav::after {
+  top: 100%;
+  height: clamp(2rem, 5vw, 3.6rem);
+  animation: drip 6s ease-in-out infinite;
 }
 
 @keyframes drip {
-  0%,100%  { transform: scaleY(0); }
-  60%,90%  { transform: scaleY(1); }
+  0%, 100% { transform: scaleY(.65); }
+  65%, 90% { transform: scaleY(1); }
 }
 
 /* ── NAV RIGHT ── */
@@ -262,6 +329,11 @@ button:not(.preset-btn):not(.bg-swatch):hover {
   min-height: calc(100dvh - 64px);
 }
 
+.dashboard-layout {
+  align-items: flex-start;
+  padding-top: clamp(3.5rem, 8vh, 6rem);
+}
+
 main {
   display: flex;
   justify-content: center;
@@ -272,6 +344,7 @@ main {
    CARD / SECTION
 ══════════════════════════════════════ */
 section {
+  position: relative;
   width: 100%;
   max-width: 480px;
   height: fit-content;
@@ -282,23 +355,85 @@ section {
   animation: spawn 0.6s steps(6) both, breathe 3s ease-in-out 0.6s infinite;
 }
 
-section::before {
-  content: "■ LOGIN.EXE";
+.card-title {
   font-family: "Press Start 2P", monospace;
   font-size: 0.6rem;
+  font-weight: normal;
   color: var(--accent-hi);
+  text-transform: uppercase;
   padding-bottom: 0.9rem;
   border-bottom: 4px solid var(--stone-hi);
 }
 
-section > p:last-of-type::after {
+.student-welcome { overflow-wrap: anywhere; }
+
+.student-welcome::after {
   content: "█";
   margin-left: 0.4rem;
   color: var(--accent-hi);
   animation: blink 1s steps(2) infinite;
 }
 
-hr { border: 0; border-top: 4px solid var(--stone-hi); }
+/* Stepped outlines and hard shading keep the jack-o'-lantern pixelated. */
+.pixel-pumpkin {
+  position: relative;
+  align-self: center;
+  width: 112px;
+  height: 98px;
+  filter: drop-shadow(0 4px 0 #170000) drop-shadow(0 0 22px #fd460f94);
+  animation: pumpkin-glow 2.4s steps(1) infinite;
+}
+
+.pumpkin-stem {
+  position: absolute;
+  inset: 0 36px auto 44px;
+  height: 29px;
+  background: linear-gradient(90deg, #9e8a2e 0 24%, #51441d 24% 70%, #23150b 70%);
+  clip-path: polygon(35% 0, 100% 0, 100% 28%, 65% 28%, 65% 51%, 48% 51%, 48% 100%, 0 100%, 0 39%, 35% 39%);
+}
+
+.pumpkin-body {
+  position: absolute;
+  inset: 17px 0 0;
+  background:
+    linear-gradient(0deg, #621004 0 12%, #ad2a07 12% 25%, transparent 25% 83%, #ff951f 83% 96%, #ffbc49 96%),
+    linear-gradient(90deg, #8d1b04 0 9%, #e24b09 9% 23%, #aa2606 23% 30%, #ff7010 30% 69%,
+      #b22906 69% 76%, #ef500b 76% 91%, #962207 91%);
+  clip-path: polygon(29% 0, 45% 0, 45% 6%, 55% 6%, 55% 0, 71% 0, 71% 8%, 86% 8%,
+    86% 17%, 94% 17%, 94% 27%, 100% 27%, 100% 78%, 95% 78%, 95% 90%, 84% 90%,
+    84% 97%, 69% 97%, 69% 100%, 31% 100%, 31% 97%, 16% 97%, 16% 90%, 5% 90%,
+    5% 78%, 0 78%, 0 27%, 6% 27%, 6% 17%, 14% 17%, 14% 8%, 29% 8%);
+}
+
+.pumpkin-face { position: absolute; inset: 38px 14px 15px; }
+
+.pumpkin-eye, .pumpkin-mouth {
+  position: absolute;
+  background: linear-gradient(#280000 0 35%, #7a1602 35% 54%, #ffb821 54% 77%, #ffe9a5 77%);
+}
+
+.pumpkin-eye {
+  width: 28px;
+  height: 20px;
+  clip-path: polygon(0 0, 23% 0, 23% 22%, 51% 22%, 51% 44%, 76% 44%, 76% 65%, 100% 65%, 100% 100%, 0 100%);
+}
+
+.pumpkin-eye:first-child { left: 3px; }
+.pumpkin-eye:nth-child(2) { right: 3px; transform: scaleX(-1); }
+
+.pumpkin-mouth {
+  inset: auto 4px 0;
+  height: 21px;
+  clip-path: polygon(0 0, 13% 0, 13% 25%, 28% 25%, 28% 49%, 42% 49%, 42% 24%,
+    58% 24%, 58% 49%, 72% 49%, 72% 25%, 87% 25%, 87% 0, 100% 0, 100% 62%,
+    90% 62%, 90% 82%, 73% 82%, 73% 100%, 28% 100%, 28% 84%, 11% 84%, 11% 62%, 0 62%);
+}
+
+@keyframes pumpkin-glow {
+  0%, 100% { filter: drop-shadow(0 4px 0 #170000) drop-shadow(0 0 22px #fd460f94); }
+  67% { filter: drop-shadow(0 4px 0 #170000) drop-shadow(0 0 13px #ed30054d); }
+  76% { filter: drop-shadow(0 4px 0 #170000) drop-shadow(0 0 29px #ff6e1bc7); }
+}
 
 @keyframes spawn  { from { opacity: 0; transform: translateY(24px); } }
 
@@ -383,22 +518,20 @@ input:focus, .student-controls select:focus {
 
 form button { margin-top: 0.5rem; align-self: flex-start; }
 
-.student-directory, .student-list {
+.student-dashboard {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 360px) minmax(0, 560px);
+  align-items: start;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 940px;
 }
 
-.student-directory h2 {
-  font: 0.6rem "Press Start 2P", monospace;
-  color: var(--accent-hi);
-  text-transform: uppercase;
-}
-
-.student-directory > button { justify-self: start; }
+.student-dashboard section { max-width: none; min-width: 0; }
 
 .student-controls {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 9rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 11rem);
   gap: 0.75rem;
 }
 
@@ -413,15 +546,22 @@ form button { margin-top: 0.5rem; align-self: flex-start; }
   color-scheme: dark;
 }
 
-.student-list { list-style: none; }
+.student-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+}
 
 .student-card {
-  padding: 0.75rem;
+  position: relative;
+  padding: 1.15rem 0.75rem 0.75rem;
   background: rgba(10,10,10,0.82);
   border: 4px solid #000;
   box-shadow: inset 4px 4px 0 var(--stone-hi), inset -4px -4px 0 #000, 0 0 10px var(--glow-soft);
   overflow-wrap: anywhere;
 }
+
+.student-card::after { height: .85rem; opacity: .75; }
 
 .student-card h3 {
   color: var(--accent-hi);
@@ -434,11 +574,7 @@ form button { margin-top: 0.5rem; align-self: flex-start; }
   gap: 0.2rem 0.75rem;
 }
 
-.student-card dt, .student-directory [role="alert"] { color: var(--accent-hi); }
-
-@media (max-width: 440px) {
-  .student-controls { grid-template-columns: minmax(0, 1fr); }
-}
+.student-card dt, .student-entry [role="alert"] { color: var(--accent-hi); }
 
 /* ══════════════════════════════════════
    THEME PANEL
@@ -631,6 +767,16 @@ form button { margin-top: 0.5rem; align-self: flex-start; }
 @media (max-width: 700px) {
   .theme-panel { width: 240px; }
   .bg-palette  { grid-template-columns: repeat(3, 1fr); }
+  .student-dashboard { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
+}
+
+@media (max-width: 500px) {
+  nav { padding-inline: .65rem; }
+  nav h1 { font-size: clamp(.64rem, 3vw, 1rem); }
+  .nav-btn { font-size: .5rem; padding-inline: .4rem; }
+  .layout { padding-inline: .85rem; }
+  section { padding-inline: 1.25rem; }
+  .student-controls { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
