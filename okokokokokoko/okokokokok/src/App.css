@@ -235,7 +235,7 @@ h1::after  { color: #f0f; animation-delay: 0.15s; }
 }
 
 /* Wet, uneven drips along the navbar and cards. */
-:is(nav, section, .student-card)::after {
+nav::after, section::after, .student-card::after {
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -520,7 +520,7 @@ form button { margin-top: 0.5rem; align-self: flex-start; }
 
 .student-dashboard {
   display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 560px);
+  grid-template-columns: minmax(0, 9fr) minmax(0, 14fr);
   align-items: start;
   gap: 1.25rem;
   width: 100%;
@@ -528,6 +528,7 @@ form button { margin-top: 0.5rem; align-self: flex-start; }
 }
 
 .student-dashboard section { max-width: none; min-width: 0; }
+.student-directory { container-type: inline-size; }
 
 .student-controls {
   display: grid;
@@ -539,6 +540,10 @@ form button { margin-top: 0.5rem; align-self: flex-start; }
   display: grid;
   gap: 0.75rem;
   align-content: start;
+}
+
+@container (max-width: 380px) {
+  .student-controls { grid-template-columns: minmax(0, 1fr); }
 }
 
 .student-controls select {
@@ -776,7 +781,6 @@ form button { margin-top: 0.5rem; align-self: flex-start; }
   .nav-btn { font-size: .5rem; padding-inline: .4rem; }
   .layout { padding-inline: .85rem; }
   section { padding-inline: 1.25rem; }
-  .student-controls { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
